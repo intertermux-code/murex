@@ -247,15 +247,15 @@ func TestParseSubShellScalarStringComparison(t *testing.T) {
 			Block:  `out ( ${ printf abc -> cast str } == "abc" )`,
 			Stdout: "true\n",
 		},
-		// Multiline output should remain Generic (tabular), not match string comparison
+		// Multiline output should also compare as string in scalar expressions
 		{
 			Block:  `out ( ${ printf "abc\ndef" } == "abc\ndef" )`,
-			Stdout: "false\n",
+			Stdout: "true\n",
 		},
-		// Empty output should remain Generic, not match empty string comparison
+		// Empty output should compare equal to empty string
 		{
 			Block:  `out ( ${ printf "" } == "" )`,
-			Stdout: "false\n",
+			Stdout: "true\n",
 		},
 	}
 

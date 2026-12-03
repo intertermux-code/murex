@@ -258,6 +258,12 @@ func goDefaultRecast(v any, dataType string) (any, error) {
 		switch t := v.(type) {
 		case []string:
 			return strings.Join(t, "\n"), nil
+		case [][]string:
+			a := make([]string, len(t))
+			for i := range t {
+				a[i] = strings.Join(t[i], " ")
+			}
+			return strings.Join(a, "\n"), nil
 		case []any:
 			a := make([]string, len(t))
 			for i := range t {

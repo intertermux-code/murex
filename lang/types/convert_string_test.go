@@ -105,6 +105,21 @@ func TestConvertGoTypeString(t *testing.T) {
 			DataType: types.String,
 			Out:      "foo\n1\n2.2\ntrue\nbar",
 		},
+		{
+			In:       [][]string{{"abc"}},
+			DataType: types.String,
+			Out:      "abc",
+		},
+		{
+			In:       [][]string{{"a", "b"}, {"c", "d"}},
+			DataType: types.String,
+			Out:      "a b\nc d",
+		},
+		{
+			In:       [][]string{nil},
+			DataType: types.String,
+			Out:      "",
+		},
 	}
 
 	testConvertGoType(t, tests)
